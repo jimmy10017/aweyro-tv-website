@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10120f">
+  <meta name="description" content="Aweyro TV is a remote-first personal TV app with channel-number tuning, timeline catch-up, and 50 built-in channels.">
+  <title>Aweyro TV — Find your frequency</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f2f1e9;
+      --muted: #9c9e94;
+      --bg: #10120f;
+      --panel: #181b17;
+      --line: rgba(235, 239, 218, .12);
+      --lime: #d7f36a;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--lime); outline-offset: 4px; }
+    .wrap { width: min(1180px, calc(100% - 64px)); margin: 0 auto; }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--lime);
+      font: 600 11px/1.3 var(--mono);
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 20px; height: 1px; background: currentColor; }
+
+    .site-header { position: sticky; top: 0; z-index: 3; border-bottom: 1px solid var(--line); background: rgba(16,18,15,.86); backdrop-filter: blur(16px); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 720; letter-spacing: -.04em; }
+    .brand-mark {
+      display: block;
+      width: 34px;
+      height: 34px;
+      flex: 0 0 auto;
+      border: 1px solid rgba(215,243,106,.3);
+      border-radius: 9px;
+      background: #351d39;
+      box-shadow: 0 2px 8px rgba(0,0,0,.24);
+      object-fit: cover;
+    }
+    .nav-links { display: flex; gap: 32px; align-items: center; color: #b6b8ad; font-size: 12px; }
+    .nav-links a:not(.nav-cta) { position: relative; padding: 9px 0; }
+    .nav-links a:not(.nav-cta)::after { position: absolute; right: 0; bottom: 3px; left: 0; height: 1px; background: var(--lime); content: ""; transform: scaleX(0); transform-origin: left; transition: transform .22s ease; }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-links a:not(.nav-cta):hover::after { transform: scaleX(1); }
+    .nav-cta { padding: 12px 17px; border: 1px solid var(--line); border-radius: 7px; color: var(--ink); }
+    .nav-cta:hover { border-color: var(--lime); color: var(--lime) !important; }
+    .menu-toggle { display: none; padding: 9px; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 6px; font: inherit; }
+
+    .hero { position: relative; overflow: hidden; padding: clamp(76px, 8vw, 108px) 0 92px; }
+    .hero::after {
+      position: absolute;
+      z-index: -1;
+      top: -190px;
+      right: -210px;
+      width: 700px;
+      height: 700px;
+      border: 1px solid rgba(215,243,106,.06);
+      border-radius: 50%;
+      box-shadow: 0 0 0 75px rgba(215,243,106,.018), 0 0 0 150px rgba(215,243,106,.014), 0 0 0 225px rgba(215,243,106,.01);
+      content: "";
+      pointer-events: none;
+    }
+    .hero-grid { display: grid; grid-template-columns: .95fr 1.05fr; gap: clamp(52px, 6vw, 76px); align-items: center; }
+    .hero-copy { position: relative; z-index: 1; max-width: 610px; }
+    .release-pill { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 28px; padding: 8px 11px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,.025); color: #c9cbbf; font: 10px var(--mono); letter-spacing: .09em; text-transform: uppercase; }
+    .release-pill img { width: 22px; height: 22px; flex: 0 0 auto; border-radius: 6px; object-fit: cover; }
+    .release-pill b { color: var(--lime); font-weight: 600; }
+    h1 { max-width: 610px; margin: 0; font-size: clamp(58px, 7.1vw, 94px); font-weight: 520; letter-spacing: -.078em; line-height: .94; }
+    h1 em { color: var(--lime); font-family: var(--serif); font-weight: 400; letter-spacing: -.08em; }
+    .hero-copy > p { max-width: 455px; margin: 26px 0 31px; color: #a7aaa0; font-size: 15px; line-height: 1.85; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .button { display: inline-flex; min-height: 49px; align-items: center; justify-content: center; gap: 11px; padding: 0 19px; border: 1px solid transparent; border-radius: 7px; font-size: 12px; font-weight: 680; transition: transform .2s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--lime); color: #191d0c; box-shadow: 0 7px 24px rgba(215,243,106,.12); }
+    .button-primary:hover { background: #e4fa8b; }
+    .button-quiet { border-color: var(--line); border-radius: 7px; color: #e1e2d8; }
+    .button-quiet:hover { border-color: rgba(215,243,106,.6); }
+    .button svg { width: 14px; height: 14px; }
+    .hero-meta { display: flex; align-items: center; gap: 18px; margin-top: 38px; color: var(--muted); font: 10px var(--mono); letter-spacing: .04em; }
+    .hero-meta span + span { padding-left: 18px; border-left: 1px solid var(--line); }
+    .hero-meta strong { color: var(--ink); font-weight: 500; }
+
+    .screen-stage { position: relative; padding: 22px 4px 40px; }
+    .screen-glow { position: absolute; inset: 12% 4% 10%; background: radial-gradient(ellipse, rgba(255,129,86,.17), rgba(215,243,106,.045) 42%, transparent 72%); filter: blur(48px); }
+    .tv-frame { position: relative; padding: 8px; border: 1px solid #52564a; border-radius: 16px; background: linear-gradient(140deg, #3a3f34, #171a16 34%, #252920); box-shadow: 0 32px 90px rgba(0,0,0,.56), 0 2px 3px rgba(255,255,255,.1) inset; transform: perspective(1100px) rotateY(-3.5deg) rotateX(.6deg); }
+    .tv-frame::after { position: absolute; right: 12%; bottom: -31px; left: 12%; height: 28px; background: linear-gradient(#292d26,#151713); clip-path: polygon(20% 0,80% 0,100% 100%,0 100%); content: ""; }
+    .tv-screen {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      border-radius: 9px;
+      background: #080a08;
+    }
+    .app-screenshot { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .screen-caption { position: absolute; right: 0; bottom: 0; padding: 7px 9px; border: 1px solid rgba(235,239,218,.1); border-radius: 4px; background: rgba(16,18,15,.78); color: #a5a89e; font: 8px var(--mono); letter-spacing: .1em; }
+    .screen-caption span { color: var(--lime); }
+
+    .ticker { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .ticker-inner { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .stat { position: relative; display: flex; align-items: center; gap: 15px; min-height: 88px; padding: 0 25px; border-right: 1px solid var(--line); }
+    .stat:first-child { padding-left: 0; }
+    .stat:last-child { border: 0; }
+    .stat-num { color: var(--lime); font: 25px var(--serif); letter-spacing: -.05em; }
+    .stat-label { color: #85897e; font: 9px/1.5 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+
+    section { scroll-margin-top: 94px; }
+    .section-pad { padding: 112px 0; }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 36px; margin-bottom: 48px; }
+    h2 { max-width: 610px; margin: 13px 0 0; font-size: clamp(36px, 5vw, 57px); font-weight: 500; letter-spacing: -.065em; line-height: 1.03; }
+    h2 em { color: var(--lime); font-family: var(--serif); font-weight: 400; }
+    .section-heading > p { max-width: 330px; margin: 0 0 5px; color: var(--muted); font-size: 12px; line-height: 1.8; }
+
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .feature-card { position: relative; min-height: 232px; padding: 28px; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: radial-gradient(ellipse at 100% 100%, rgba(215,243,106,.035), transparent 46%), linear-gradient(145deg, rgba(255,255,255,.03), transparent 75%), var(--panel); }
+    .feature-card::after { position: absolute; right: -26px; bottom: -43px; width: 132px; height: 132px; border: 1px solid rgba(215,243,106,.12); border-radius: 50%; box-shadow: 0 0 0 20px rgba(215,243,106,.02), 0 0 0 40px rgba(215,243,106,.012); content: ""; }
+    .feature-icon { display: grid; width: 42px; height: 42px; place-items: center; margin-bottom: 27px; border: 1px solid rgba(215,243,106,.25); border-radius: 10px; background: rgba(215,243,106,.035); color: var(--lime); }
+    .feature-icon svg { width: 17px; height: 17px; }
+    .feature-card h3 { margin: 0 0 11px; font-size: 16px; font-weight: 600; letter-spacing: -.025em; }
+    .feature-card p { position: relative; z-index: 1; max-width: 300px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
+    .feature-index { position: absolute; top: 26px; right: 25px; color: #666b60; font: 9px var(--mono); }
+
+    .download-section { padding: 104px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: radial-gradient(ellipse at 2% 16%, rgba(215,243,106,.055), transparent 35%), linear-gradient(110deg, rgba(215,243,106,.035), transparent 45%); }
+    .download-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 70px; align-items: start; }
+    .download-intro h2 { margin-bottom: 16px; }
+    .download-intro p { max-width: 340px; margin: 0 0 25px; color: var(--muted); font-size: 12px; line-height: 1.8; }
+    .compat-note { display: flex; align-items: center; gap: 10px; color: #b5b8ac; font: 10px var(--mono); }
+    .compat-note svg { width: 15px; height: 15px; color: var(--lime); }
+    .download-list { border-top: 1px solid var(--line); }
+    .download-row { display: grid; grid-template-columns: 1fr auto auto; gap: 22px; align-items: center; min-height: 72px; padding: 0 11px; border-bottom: 1px solid var(--line); transition: background .2s ease, padding .2s ease; }
+    .download-row:hover { padding-right: 15px; padding-left: 15px; background: rgba(215,243,106,.04); }
+    .download-row:first-child { background: rgba(215,243,106,.035); }
+    .download-name { display: flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 570; }
+    .apk-icon { display: grid; width: 30px; height: 30px; place-items: center; border: 1px solid rgba(215,243,106,.2); border-radius: 6px; color: var(--lime); font: 8px var(--mono); }
+    .download-size { color: #8d9186; font: 10px var(--mono); }
+    .download-link { display: inline-flex; align-items: center; gap: 7px; color: var(--lime); font-size: 10px; }
+    .download-link:hover { color: #efffae; }
+    .download-link svg { width: 13px; height: 13px; }
+    .download-foot { margin-top: 17px; color: #777c71; font-size: 10px; line-height: 1.7; }
+
+    .support-section { padding: 92px 0 100px; }
+    .support-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 37px; }
+    .support-card { display: flex; justify-content: space-between; gap: 18px; padding: 27px; border: 1px solid var(--line); border-radius: 9px; background: linear-gradient(145deg, rgba(255,255,255,.025), transparent 65%), var(--panel); }
+    .support-card h3 { margin: 0 0 9px; font-size: 14px; font-weight: 600; }
+    .support-card p { max-width: 360px; margin: 0; color: var(--muted); font-size: 11px; line-height: 1.8; }
+    .support-value { flex: 0 0 auto; color: var(--lime); font: 15px var(--serif); }
+    .last-cta { display: flex; justify-content: space-between; align-items: center; gap: 30px; margin: 0 0 90px; padding: 38px 44px; border: 1px solid rgba(215,243,106,.25); border-radius: 10px; background: radial-gradient(ellipse at 3% 50%, rgba(215,243,106,.1), transparent 45%), linear-gradient(120deg, #1a1e17, #171a16); }
+    .last-cta .eyebrow { margin-bottom: 9px; }
+    .last-cta h2 { margin: 0; font-size: clamp(24px, 3vw, 34px); }
+    .about-section { padding: 84px 0; border-top: 1px solid var(--line); background: radial-gradient(ellipse at 10% 45%, rgba(215,243,106,.025), transparent 42%); }
+    .about-copy { max-width: 720px; margin-top: 24px; color: var(--muted); font-size: 14px; line-height: 1.9; }
+    .about-link { margin-top: 21px; }
+    .policy-section { padding: 38px 0 46px; border-top: 1px solid var(--line); background: #0e100e; }
+    .policy-inner { display: flex; justify-content: space-between; align-items: center; gap: 32px; }
+    .policy-inner h2 { margin: 0; font: 600 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+    .policy-inner p { max-width: 760px; margin: 0; color: var(--muted); font-size: 10px; line-height: 1.8; }
+    .policy-inner a { color: var(--lime); white-space: nowrap; }
+    footer { border-top: 1px solid var(--line); }
+    .footer-inner { display: flex; min-height: 82px; justify-content: space-between; align-items: center; gap: 20px; color: #777b70; font: 9px var(--mono); }
+    .footer-links { display: flex; gap: 23px; }
+    .footer-links a:hover { color: var(--ink); }
+
+    @keyframes hero-rise {
+      from { opacity: .9; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes hero-arrive {
+      from { opacity: .9; transform: translate3d(22px, 8px, 0) scale(.985); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes glow-breathe {
+      from { opacity: .48; transform: scale(.94); }
+      to { opacity: .9; transform: scale(1.05); }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-copy { animation: hero-rise .72s .08s both; }
+      .screen-stage { animation: hero-arrive .9s .16s both; }
+      .screen-glow { animation: glow-breathe 8s ease-in-out infinite alternate; }
+      .feature-card { transition: transform .25s ease, border-color .25s ease; }
+      .feature-card:hover { transform: translateY(-5px); border-color: rgba(215,243,106,.42); }
+      .motion-ready [data-reveal].is-visible { animation: hero-rise .55s cubic-bezier(.2,.7,.2,1) var(--reveal-delay, 0ms) both; }
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+      .hero-copy { max-width: 650px; }
+      .screen-stage { width: min(700px, 100%); margin: 0 auto; }
+      .hero { padding: 72px 0 65px; }
+      h1 { font-size: clamp(58px, 9vw, 82px); }
+      .feature-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .feature-card { padding: 23px; }
+      .download-grid { gap: 40px; }
+      .stat { padding: 0 16px; }
+    }
+    @media (max-width: 640px) {
+      .wrap { width: min(100% - 38px, 520px); }
+      .nav { min-height: 66px; }
+      .menu-toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; }
+      .menu-toggle svg { width: 15px; height: 15px; }
+      .nav-links { position: absolute; top: 65px; right: 19px; left: 19px; display: none; align-items: stretch; gap: 0; padding: 8px 15px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); box-shadow: 0 18px 40px rgba(0,0,0,.4); }
+      .nav-links.open { display: flex; flex-direction: column; }
+      .nav-links a { padding: 13px 4px; border-bottom: 1px solid var(--line); }
+      .nav-links a:last-child { border-bottom: 0; }
+      .nav-cta { margin: 7px 0; padding: 12px; text-align: center; }
+      .hero { padding: 58px 0 56px; }
+      h1 { font-size: clamp(52px, 15vw, 73px); }
+      .hero-copy > p { margin: 19px 0 24px; font-size: 13px; }
+      .hero-meta { gap: 10px; margin-top: 27px; font-size: 8px; }
+      .hero-meta span + span { padding-left: 10px; }
+      .screen-stage { padding: 10px 0 30px; }
+      .tv-frame { padding: 5px; transform: none; }
+      .screen-caption { right: 0; bottom: 0; font-size: 7px; }
+      .ticker-inner { grid-template-columns: 1fr 1fr; }
+      .stat { min-height: 66px; padding: 0 12px; border-bottom: 1px solid var(--line); }
+      .stat:nth-child(2) { border-right: 0; }
+      .stat:nth-child(3) { padding-left: 0; border-bottom: 0; }
+      .stat:nth-child(4) { border-bottom: 0; }
+      .stat-num { font-size: 18px; }
+      .stat-label { font-size: 8px; }
+      .section-pad { padding: 82px 0; }
+      .section-heading { display: block; margin-bottom: 29px; }
+      .section-heading > p { margin-top: 15px; }
+      h2 { font-size: 42px; }
+      .feature-grid { grid-template-columns: 1fr; gap: 9px; }
+      .feature-card { min-height: 190px; padding: 22px; }
+      .feature-icon { margin-bottom: 21px; }
+      .download-section { padding: 78px 0; }
+      .download-grid { grid-template-columns: 1fr; gap: 32px; }
+      .download-intro h2 { max-width: 380px; }
+      .download-row { grid-template-columns: 1fr auto; gap: 8px; min-height: 67px; }
+      .download-size { display: none; }
+      .download-name { font-size: 11px; }
+      .download-link { font-size: 9px; }
+      .support-section { padding: 78px 0; }
+      .support-grid { grid-template-columns: 1fr; margin-top: 27px; }
+      .support-card { padding: 21px; }
+      .policy-inner { display: grid; gap: 13px; }
+      .last-cta { flex-direction: column; align-items: flex-start; margin-bottom: 65px; padding: 28px 24px; }
+      .last-cta .button { width: 100%; }
+      .footer-inner { flex-direction: column; justify-content: center; align-items: flex-start; padding: 22px 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; transition: none !important; }
+      .motion-ready [data-reveal] { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#" aria-label="Aweyro TV home"><img class="brand-mark" src="assets/aweyro-tv-logo.svg" alt="" width="34" height="34"> AWEYRO<span style="color:var(--lime)">TV</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        MENU
+      </button>
+      <nav class="nav-links" id="primary-nav" aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="releases/">Releases</a>
+        <a href="#support">Compatibility</a>
+        <a href="#about">About</a>
+        <a class="nav-cta" href="#downloads">Get version 2.6.2 <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy" data-reveal>
+          <div class="release-pill"><img src="assets/aweyro-tv-logo.svg" alt="" width="22" height="22"><b>Version 2.6.2</b><span>·</span><span>Just released</span></div>
+          <div class="eyebrow">Your TV, on your terms</div>
+          <h1>Your screen.<br><em>Your rhythm.</em></h1>
+          <p>Find a channel by number, move around with your remote, and pick up the timeline right where the moment has reached. Aweyro TV makes personal TV feel at home on the big screen.</p>
+          <div class="actions">
+            <a class="button button-primary" href="https://github.com/shout-thank-excess/aweyro-tv/releases/tag/v2.6.2">
+              Download 2.6.2
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="button button-quiet" href="#features">See what’s new <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="hero-meta"><span><strong>50</strong> built-in channels</span><span>Android <strong>7.0+</strong></span></div>
+        </div>
+        <div class="screen-stage" data-reveal>
+          <div class="screen-glow"></div>
+          <div class="tv-frame">
+            <div class="tv-screen">
+              <img class="app-screenshot" src="assets/aweyro-tv-channel-menu.png" alt="Aweyro TV Android app showing its channel menu and playback screen" width="1920" height="1080">
+            </div>
+          </div>
+          <div class="screen-caption"><span>APP SCREEN</span> &nbsp; ANDROID TV</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-label="Aweyro TV highlights">
+      <div class="wrap ticker-inner">
+        <div class="stat" data-reveal><div class="stat-num">50</div><div class="stat-label">Built-in<br>channels</div></div>
+        <div class="stat" data-reveal><div class="stat-num">02<span style="font-size:12px">s</span></div><div class="stat-label">Channel<br>tune delay</div></div>
+        <div class="stat" data-reveal><div class="stat-num">24+</div><div class="stat-label">Android API<br>level</div></div>
+        <div class="stat" data-reveal><div class="stat-num">4</div><div class="stat-label">APK<br>architectures</div></div>
+      </div>
+    </div>
+
+    <section class="section-pad" id="features">
+      <div class="wrap">
+        <div class="section-heading" data-reveal>
+          <div><div class="eyebrow">Made for the living room</div><h2>Find it. Tune in.<br><em>Pick it back up.</em></h2></div>
+          <p>Core Aweyro TV features, with the channel-number and elapsed-time refinements added in version 2.6.2.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card" data-reveal>
+            <span class="feature-index">01 / TUNE</span>
+            <div class="feature-icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 3v14m5-14v14m5-14v14M3 7h4m1 6h4m1-5h4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+            <h3>Tune by channel number</h3>
+            <p>See number entry inline. Use leading zeros or a numpad, with a two-second tune delay after your last digit.</p>
+          </article>
+          <article class="feature-card" data-reveal>
+            <span class="feature-index">02 / CATCH UP</span>
+            <div class="feature-icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 9.5A6.5 6.5 0 1 1 5 14m-1.5-9v4.5H8M10 6v4l2.5 1.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h3>Catch up by elapsed time</h3>
+            <p>Return to the timeline position reached while you were away, including when playback crosses queue boundaries.</p>
+          </article>
+          <article class="feature-card" data-reveal>
+            <span class="feature-index">03 / REMOTE</span>
+            <div class="feature-icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13m-4-4 4 4-4 4M4 4h3m-3 12h3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h3>Remote-first navigation</h3>
+            <p>Use MENU, the D-pad, channel switching and the guide to move around from the sofa.</p>
+          </article>
+          <article class="feature-card" data-reveal>
+            <span class="feature-index">04 / CHANNELS</span>
+            <div class="feature-icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="5.5" y="2" width="9" height="16" rx="4.5" stroke="currentColor" stroke-width="1.4"/><circle cx="10" cy="7" r="1" fill="currentColor"/><path d="M8 11h4m-3 3h2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></div>
+            <h3>50 built-in channels</h3>
+            <p>Explore a lineup of 50 distinct built-in channels, then switch between them with your remote or channel number.</p>
+          </article>
+          <article class="feature-card" data-reveal>
+            <span class="feature-index">05 / ANDROID</span>
+            <div class="feature-icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2.5" y="3" width="6" height="5" rx="1" stroke="currentColor" stroke-width="1.3"/><rect x="11.5" y="3" width="6" height="5" rx="1" stroke="currentColor" stroke-width="1.3"/><rect x="2.5" y="12" width="6" height="5" rx="1" stroke="currentColor" stroke-width="1.3"/><rect x="11.5" y="12" width="6" height="5" rx="1" stroke="currentColor" stroke-width="1.3"/></svg></div>
+            <h3>Android 7.0 and up</h3>
+            <p>Designed for Android TV and supported Android devices running API 24 or newer.</p>
+          </article>
+          <article class="feature-card" data-reveal>
+            <span class="feature-index">06 / PLAYBACK</span>
+            <div class="feature-icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h2.5l2-5 4 10 2-5H17" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h3>Smoother channel switches</h3>
+            <p>Version 2.6.2 streamlines channel changes by avoiding a full channel-list rebuild and duplicate state saves.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="download-section" id="downloads">
+      <div class="wrap download-grid">
+        <div class="download-intro">
+          <div class="eyebrow">Aweyro TV / v2.6.2</div>
+          <h2>Choose your<br><em>download.</em></h2>
+          <p>The universal APK supports ARMv7, ARM64, x86 and x86_64. Smaller ABI-specific builds are available too; all release assets live on GitHub.</p>
+          <div class="compat-note">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m4 10 4 4 8-8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Android 7.0 and up (API 24+)
+          </div>
+        </div>
+        <div>
+          <div class="download-list">
+            <a class="download-row" href="https://github.com/shout-thank-excess/aweyro-tv/releases/tag/v2.6.2">
+              <span class="download-name"><span class="apk-icon">APK</span>Universal <span style="color:var(--lime);font:8px var(--mono)">4 ABIS</span></span>
+              <span class="download-size">49.59 MB</span>
+              <span class="download-link">Release assets <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </a>
+            <a class="download-row" href="https://github.com/shout-thank-excess/aweyro-tv/releases/tag/v2.6.2">
+              <span class="download-name"><span class="apk-icon">APK</span>ARM64</span><span class="download-size">14.70 MB</span>
+              <span class="download-link">Release assets <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </a>
+            <a class="download-row" href="https://github.com/shout-thank-excess/aweyro-tv/releases/tag/v2.6.2">
+              <span class="download-name"><span class="apk-icon">APK</span>ARMv7</span><span class="download-size">10.66 MB</span>
+              <span class="download-link">Release assets <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </a>
+            <a class="download-row" href="https://github.com/shout-thank-excess/aweyro-tv/releases/tag/v2.6.2">
+              <span class="download-name"><span class="apk-icon">APK</span>x86</span><span class="download-size">14.52 MB</span>
+              <span class="download-link">Release assets <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </a>
+            <a class="download-row" href="https://github.com/shout-thank-excess/aweyro-tv/releases/tag/v2.6.2">
+              <span class="download-name"><span class="apk-icon">APK</span>x86_64</span><span class="download-size">14.37 MB</span>
+              <span class="download-link">Release assets <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </a>
+          </div>
+          <p class="download-foot">Downloads open the official v2.6.2 release page. Select your APK from the release assets list.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="support-section" id="support">
+      <div class="wrap">
+        <div class="eyebrow">Built for the big screen</div>
+        <div class="section-heading" style="margin-bottom:0" data-reveal>
+          <h2>TV-first by<br><em>design.</em></h2>
+          <p>A familiar set-top experience: straightforward channel access, a responsive guide, and compatibility for Android devices from API 24 onward.</p>
+        </div>
+        <div class="support-grid">
+          <article class="support-card" data-reveal><div><h3>Android support</h3><p>Works on Android 7.0 and newer, including Android TV devices that meet the platform requirement.</p></div><div class="support-value">7.0+</div></article>
+          <article class="support-card" data-reveal><div><h3>Channel lineup</h3><p>Explore 50 built-in channels and switch by remote control or channel number.</p></div><div class="support-value">50</div></article>
+          <article class="support-card" data-reveal><div><h3>Remote navigation</h3><p>MENU, D-pad, channel switching, guide and navigation remain supported.</p></div><div class="support-value">Ready</div></article>
+          <article class="support-card" data-reveal><div><h3>On-screen guide</h3><p>Open the guide, channel list and settings with remote-first navigation.</p></div><div class="support-value">Ready</div></article>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <section class="last-cta" aria-label="Download Aweyro TV 2.6.2" data-reveal>
+        <div><div class="eyebrow">Your next channel is waiting</div><h2>Meet Aweyro TV 2.6.2.</h2></div>
+        <a class="button button-primary" href="https://github.com/shout-thank-excess/aweyro-tv/releases/tag/v2.6.2">View downloads on GitHub <span aria-hidden="true">↗</span></a>
+      </section>
+    </div>
+    <section class="about-section" id="about">
+      <div class="wrap">
+        <div class="eyebrow">About Aweyro TV</div>
+        <h2>Personal TV,<br><em>made for the big screen.</em></h2>
+        <p class="about-copy">Aweyro TV is a remote-first video discovery app for Android TV. Browse channel queues, tune by number, and follow the guide from your couch. The Android app supports version 7.0 (API 24) and newer.</p>
+        <a class="button button-quiet about-link" href="https://github.com/shout-thank-excess/aweyro-tv">Visit the official repository <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    <section class="policy-section" id="policy">
+      <div class="wrap policy-inner">
+        <h2>Policy</h2>
+        <p>App preferences and viewing-library information are stored locally; Aweyro TV has no account system or cloud sync. Discovery and embedded playback communicate with YouTube/Google, whose data practices are covered by their own policies. <a href="https://github.com/shout-thank-excess/aweyro-tv/blob/v2.6.2/PRIVACY.md">Read the full privacy policy ↗</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <a class="brand" href="#" aria-label="Aweyro TV home"><img class="brand-mark" src="assets/aweyro-tv-logo.svg" alt="" width="34" height="34"> AWEYRO<span style="color:var(--lime)">TV</span></a>
+      <span>VERSION 2.6.2 &nbsp;·&nbsp; BUILT FOR THE BIG SCREEN</span>
+      <div class="footer-links"><a href="releases/">Release history</a><a href="#policy">Policy</a><a href="https://github.com/shout-thank-excess/aweyro-tv/releases/tag/v2.6.2">Official release ↗</a></div>
+    </div>
+  </footer>
+  <script src="assets/motion.js" defer></script>
+  <script>
+    const menuButton = document.querySelector(".menu-toggle");
+    const menu = document.querySelector("#primary-nav");
+    menuButton.addEventListener("click", () => {
+      const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+      menuButton.setAttribute("aria-expanded", String(!isOpen));
+      menu.classList.toggle("open", !isOpen);
+    });
+    menu.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        menuButton.setAttribute("aria-expanded", "false");
+        menu.classList.remove("open");
+      }
+    });
+  </script>
+</body>
+</html>
