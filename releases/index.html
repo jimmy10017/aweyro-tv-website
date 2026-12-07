@@ -15,6 +15,7 @@
       <a class="brand" href="../index.html" aria-label="Aweyro TV home"><img class="brand-mark" src="../assets/aweyro-tv-logo.svg" alt="" width="34" height="34">AWEYRO TV</a>
       <nav class="site-links" aria-label="Main navigation">
         <a href="../index.html">Home</a>
+        <a href="../features/">Features</a>
         <a href="./" aria-current="page">Releases</a>
         <a href="../index.html#downloads">Downloads</a>
       </nav>
@@ -24,56 +25,128 @@
     <section class="page-intro">
       <div class="eyebrow">Aweyro TV / Release archive</div>
       <h1>Every release.<br><em>Its own story.</em></h1>
-      <p>Choose a version to see the features and updates listed for that release, along with a link to its official GitHub notes.</p>
-      <div class="release-count"><strong>8</strong> published versions · latest v2.6.2</div>
+      <p>Follow the release history from newest to oldest. Each entry shows the additions made in that version, with links to its detail page and official notes.</p>
+      <div class="release-count"><strong>8</strong> releases · latest v2.6.2</div>
     </section>
-    <section class="release-grid" aria-label="Published releases">
-      <a class="release-card" href="v2.6.2/" data-reveal>
-        <div class="release-card-top"><h2>Aweyro TV 2.6.2</h2><span class="release-badge">Latest</span></div>
-        <p>Inline channel numbers, two-second tuning and elapsed-time timeline catch-up.</p>
-        <span class="card-action">View v2.6.2 details <span aria-hidden="true">↗</span></span>
-      </a>
-      <a class="release-card" href="v2.6.1/" data-reveal>
-        <div class="release-card-top"><h2>Aweyro TV 2.6.1</h2></div>
-        <p>Visible remote number entry, immediate digit feedback and numeric keypad support.</p>
-        <span class="card-action">View v2.6.1 details <span aria-hidden="true">↗</span></span>
-      </a>
-      <a class="release-card" href="v2.6.0/" data-reveal>
-        <div class="release-card-top"><h2>Aweyro TV 2.6.0</h2></div>
-        <p>50 built-in channels and improved remote number entry and navigation.</p>
-        <span class="card-action">View v2.6.0 details <span aria-hidden="true">↗</span></span>
-      </a>
-      <a class="release-card" href="v2.5.3/" data-reveal>
-        <div class="release-card-top"><h2>Aweyro TV 2.5.3</h2></div>
-        <p>Signed universal Android APK with installation and startup verification.</p>
-        <span class="card-action">View v2.5.3 details <span aria-hidden="true">↗</span></span>
-      </a>
-      <a class="release-card" href="v2.5.2/" data-reveal>
-        <div class="release-card-top"><h2>Aweyro TV 2.5.2</h2></div>
-        <p>Fullscreen number entry, focus feedback, now-playing sync and About links.</p>
-        <span class="card-action">View v2.5.2 details <span aria-hidden="true">↗</span></span>
-      </a>
-      <a class="release-card" href="v2.5.1/" data-reveal>
-        <div class="release-card-top"><h2>Aweyro TV 2.5.1</h2></div>
-        <p>Aweyro TV branding, channel feedback and Android TV focus styling.</p>
-        <span class="card-action">View v2.5.1 details <span aria-hidden="true">↗</span></span>
-      </a>
-      <a class="release-card" href="v2.5.0/" data-reveal>
-        <div class="release-card-top"><h2>Veyro TV 2.5.0</h2></div>
-        <p>Remote number tuning and synchronized now-playing labels.</p>
-        <span class="card-action">View v2.5.0 details <span aria-hidden="true">↗</span></span>
-      </a>
-      <a class="release-card" href="v2.4.0/" data-reveal>
-        <div class="release-card-top"><h2>Veyro TV 2.4.0</h2></div>
-        <p>TV first-run setup and remote controls for channels, guide and settings.</p>
-        <span class="card-action">View v2.4.0 details <span aria-hidden="true">↗</span></span>
-      </a>
-    </section>
+    <ol class="release-timeline" aria-label="Release timeline">
+      <li class="timeline-entry" data-reveal>
+        <span class="timeline-node" aria-hidden="true"></span>
+        <article class="timeline-card">
+          <div class="timeline-meta"><time datetime="2026-12-06">DEC 06, 2026</time><span class="release-badge">Latest</span></div>
+          <div class="timeline-title-row"><h2>Aweyro TV 2.6.2</h2><a class="timeline-detail" href="v2.6.2/">Version details ↗</a></div>
+          <h3>Added in this release</h3>
+          <ul class="timeline-features">
+            <li>Inline channel-number display with leading-zero and numpad entry; tuning starts two seconds after the last digit.</li>
+            <li>Timeline catch-up resumes at the position reached by elapsed time, including across queue boundaries.</li>
+            <li>Channel changes avoid a full channel-list rebuild and duplicate state saves.</li>
+          </ul>
+          <a class="timeline-notes" href="https://github.com/shout-thank-excess/aweyro-tv/releases/tag/v2.6.2">Official release notes ↗</a>
+        </article>
+      </li>
+      <li class="timeline-entry" data-reveal>
+        <span class="timeline-node" aria-hidden="true"></span>
+        <article class="timeline-card">
+          <div class="timeline-meta"><time datetime="2026-12-05">DEC 05, 2026</time><span class="release-badge">v2.6.1</span></div>
+          <div class="timeline-title-row"><h2>Aweyro TV 2.6.1</h2><a class="timeline-detail" href="v2.6.1/">Version details ↗</a></div>
+          <h3>Added in this release</h3>
+          <ul class="timeline-features">
+            <li>A large CHANNEL panel shows entered digits while the current video continues playing.</li>
+            <li>Digits appear immediately; tuning starts two seconds after the last digit.</li>
+            <li>Remote number entry supports leading zeros and Android numeric-keypad input.</li>
+          </ul>
+          <a class="timeline-notes" href="https://github.com/shout-thank-excess/aweyro-tv/releases/tag/v2.6.1">Official release notes ↗</a>
+        </article>
+      </li>
+      <li class="timeline-entry" data-reveal>
+        <span class="timeline-node" aria-hidden="true"></span>
+        <article class="timeline-card">
+          <div class="timeline-meta"><time datetime="2026-12-05">DEC 05, 2026</time><span class="release-badge">v2.6.0</span></div>
+          <div class="timeline-title-row"><h2>Aweyro TV 2.6.0</h2><a class="timeline-detail" href="v2.6.0/">Version details ↗</a></div>
+          <h3>Added in this release</h3>
+          <ul class="timeline-features">
+            <li>Expanded the built-in lineup to 50 distinct channels, with room for 50 custom channels.</li>
+            <li>Compact upper-right number entry with delayed tuning; standard remote keys and numpads accept leading zeros.</li>
+            <li>More reliable remote navigation, including protection from held MENU keys repeatedly toggling the TV menu.</li>
+            <li>The playing channel stays selected while a separate focus ring follows remote navigation.</li>
+          </ul>
+          <a class="timeline-notes" href="https://github.com/shout-thank-excess/aweyro-tv/releases/tag/v2.6.0">Official release notes ↗</a>
+        </article>
+      </li>
+      <li class="timeline-entry" data-reveal>
+        <span class="timeline-node" aria-hidden="true"></span>
+        <article class="timeline-card">
+          <div class="timeline-meta"><time datetime="2026-12-05">DEC 05, 2026</time><span class="release-badge">v2.5.3</span></div>
+          <div class="timeline-title-row"><h2>Aweyro TV 2.5.3</h2><a class="timeline-detail" href="v2.5.3/">Version details ↗</a></div>
+          <h3>Added in this release</h3>
+          <ul class="timeline-features">
+            <li>A signed universal Android APK, with installation and startup verified on an Android 7 (API 24) emulator.</li>
+          </ul>
+          <a class="timeline-notes" href="https://github.com/shout-thank-excess/aweyro-tv/releases/tag/v2.5.3">Official release notes ↗</a>
+        </article>
+      </li>
+      <li class="timeline-entry" data-reveal>
+        <span class="timeline-node" aria-hidden="true"></span>
+        <article class="timeline-card">
+          <div class="timeline-meta"><time datetime="2026-12-05">DEC 05, 2026</time><span class="release-badge">v2.5.2</span></div>
+          <div class="timeline-title-row"><h2>Aweyro TV 2.5.2</h2><a class="timeline-detail" href="v2.5.2/">Version details ↗</a></div>
+          <h3>Added in this release</h3>
+          <ul class="timeline-features">
+            <li>Multi-digit remote channel entry during fullscreen playback, with the number visible before tuning.</li>
+            <li>A clearly visible selected-channel state and keyboard focus indicator.</li>
+            <li>Synchronized channel names and current video titles in the now-playing UI.</li>
+            <li>Settings → About, with the app version and links to the repository and privacy policy.</li>
+          </ul>
+          <a class="timeline-notes" href="https://github.com/shout-thank-excess/aweyro-tv/releases/tag/v2.5.2">Official release notes ↗</a>
+        </article>
+      </li>
+      <li class="timeline-entry" data-reveal>
+        <span class="timeline-node" aria-hidden="true"></span>
+        <article class="timeline-card">
+          <div class="timeline-meta"><time datetime="2026-12-05">DEC 05, 2026</time><span class="release-badge">v2.5.1</span></div>
+          <div class="timeline-title-row"><h2>Aweyro TV 2.5.1</h2><a class="timeline-detail" href="v2.5.1/">Version details ↗</a></div>
+          <h3>Added in this release</h3>
+          <ul class="timeline-features">
+            <li>Aweyro TV project branding.</li>
+            <li>Visible number feedback before remote channel switching; channel name and current video title stay visible during playback.</li>
+            <li>Refined Android TV focus and selection styling with a clear keyboard focus indicator.</li>
+          </ul>
+          <a class="timeline-notes" href="https://github.com/shout-thank-excess/aweyro-tv/releases/tag/v2.5.1">Official release notes ↗</a>
+        </article>
+      </li>
+      <li class="timeline-entry" data-reveal>
+        <span class="timeline-node" aria-hidden="true"></span>
+        <article class="timeline-card">
+          <div class="timeline-meta"><time datetime="2026-12-04">DEC 04, 2026</time><span class="release-badge">v2.5.0</span></div>
+          <div class="timeline-title-row"><h2>Veyro TV 2.5.0</h2><a class="timeline-detail" href="v2.5.0/">Version details ↗</a></div>
+          <h3>Added in this release</h3>
+          <ul class="timeline-features">
+            <li>Remote channel-number tuning: existing channels are selected after a 4.5-second entry window; unknown numbers are ignored.</li>
+            <li>Now-playing title and channel labels synchronized with playback.</li>
+            <li>Android 7.0 (API 24+) support with ARMv7, ARM64 and x86_64 APK ABIs.</li>
+          </ul>
+          <a class="timeline-notes" href="https://github.com/shout-thank-excess/aweyro-tv/releases/tag/v2.5.0">Official release notes ↗</a>
+        </article>
+      </li>
+      <li class="timeline-entry" data-reveal>
+        <span class="timeline-node" aria-hidden="true"></span>
+        <article class="timeline-card">
+          <div class="timeline-meta"><time datetime="2026-12-03">DEC 03, 2026</time><span class="release-badge">v2.4.0</span></div>
+          <div class="timeline-title-row"><h2>Veyro TV 2.4.0</h2><a class="timeline-detail" href="v2.4.0/">Version details ↗</a></div>
+          <h3>Added in this release</h3>
+          <ul class="timeline-features">
+            <li>An Android TV first-run setup for interface language, discovery language and theme, saved before discovery begins and changeable later in Settings.</li>
+            <li>MENU access to the channel list, guide and settings; Up/Down switches channels during playback.</li>
+            <li>A remote-first TV experience for Android TV and Linux desktop.</li>
+          </ul>
+          <a class="timeline-notes" href="https://github.com/shout-thank-excess/aweyro-tv/releases/tag/v2.4.0">Official release notes ↗</a>
+        </article>
+      </li>
+    </ol>
   </main>
   <footer class="page-footer">
     <div class="page-wrap footer-row">
       <span>AWEYRO TV · RELEASE ARCHIVE</span>
-      <nav aria-label="Footer navigation"><a href="../index.html">Home</a><a href="../index.html#downloads">Downloads</a></nav>
+      <nav aria-label="Footer navigation"><a href="../index.html">Home</a><a href="../features/">Features</a><a href="../index.html#downloads">Downloads</a></nav>
     </div>
   </footer>
 </body>
